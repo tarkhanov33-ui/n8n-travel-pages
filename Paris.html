@@ -1,0 +1,53 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paris, The City of Light</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"
+        integrity="sha256-kLaT2GOSpHechhsozzB+flnD+zUyjE2LlfWPgU04xyI=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"
+        integrity="sha256-WBkoXOwTeyKclOHuWtc+i2uENFpDZ9YPdf5Hf+D7ewM=" crossorigin=""></script>
+</head>
+<body>
+    <div class="h-screen bg-gray-200">
+        <header class="text-center mt-10 mb-10">
+            <h1 class="text-5xl font-bold">Paris, The City of Light</h1>
+        </header>
+        <main class="container mx-auto p-5">
+            <p class="text-2xl text-gray-600 px-5">Paris, the capital of France, is known for its romantic atmosphere, art museums, and historical landmarks. The city is a must-visit destination for anyone interested in art, history, and culture. When visiting Paris, be sure to explore the Louvre Museum, visit the Eiffel Tower, and stroll along the Seine River.</p>
+            <h2 class="mt-10 text-3xl text-gray-600">Recommended Activities:</h2>
+            <ul class="list-disc list-inside px-5">
+                <li>Visit the Louvre Museum to see the Mona Lisa</li>
+                <li>Climb the Eiffel Tower for panoramic views of the city</li>
+                <li>Take a boat tour along the Seine River to see Paris' landmarks</li>
+            </ul>
+        </main>
+        <div class="container mx-auto p-5 my-10">
+            <h2 class="text-3xl text-gray-600">Paris Landmarks</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <img src='https://image.pollinations.ai/prompt/Eiffel_Tower' />
+                <img src='https://image.pollinations.ai/prompt/Louvre_Museum' />
+                <img src='https://image.pollinations.ai/prompt/Notre_Dame_Cathedral' />
+            </div>
+        </div>
+        <div class="container mx-auto p-5 my-10" id='map' style='height:400px; width:100%;'></div>
+    </div>
+    <script>
+        // Initialize the map
+        let map = L.map('map').setView([48.8567, 2.2945], 12);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a>',
+            subdomains: ['a', 'b', 'c']
+        }).addTo(map);
+
+        // Add markers for tourist attractions
+        L.marker([48.8583, 2.2945]).addTo(map).bindPopup('Louvre Museum');
+        L.marker([48.8566, 2.2943]).addTo(map).bindPopup('Eiffel Tower');
+        L.marker([48.8671, 2.2944]).addTo(map).bindPopup('Notre Dame Cathedral');
+    </script>
+</body>
+</html>
+```
